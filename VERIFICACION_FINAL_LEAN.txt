@@ -1,0 +1,15 @@
+VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #3962 DE MILO (ParMas)
+Fecha: 2026-12-31 (Honda, Tolima, Colombia)
+Paquete: 247_Teorema_3962_ParMas_Salto8569
+Toolchain: leanprover/lean4:v4.36.0
+Ejecucion: en serie (LEAN_NUM_THREADS=1, lean -j 1)
+EXIT_CODE = 0
+sorry = 0 | sorryAx = 0 | native_decide = 0
+
+--- Salida exacta de #print axioms (Teorema3962ParMasVerificado.lean) ---
+/mnt/f/DEMOSTRACION/LOGROS_MATEMATICOS/247_Teorema_3962_ParMas_Salto8569/Teorema3962ParMas.lean:57:19: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+'MILO.S8569.ParMas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.S8569.motor1_identidad_ParMas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.S8569.motor2_cota_T_ParMas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.S8569.motor3_no_anulacion_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.S8569.teorema_maestro_3962' depends on axioms: [propext, Classical.choice, Quot.sound]

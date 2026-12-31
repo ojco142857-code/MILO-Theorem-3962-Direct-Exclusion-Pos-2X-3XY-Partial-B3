@@ -1,0 +1,229 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\=}
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{\refstepcounter{tablacnt}\par\smallskip\noindent\textbf{Tabla \thetablacnt:} #1\par\medskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa del Teorema \#3962 de MILO}\\[0.4em]
+{\large Exclusi\'on directa de la posici\'on $(2X, 3X + Y)$ en el tramo parcial de Puente 3 (\path{ParMas})}\\[0.6em]
+Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}\\
+31 de diciembre de 2026
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+Este documento desarrolla paso a paso y sin omisiones la demostraci\'on completa del Teorema \#3962 del \'Indice Maestro de MILO (\path{ParMas}), perteneciente a la secci\'on 8.569 de la investigaci\'on en $N_3$ para cuadrados m\'agicos $3 \times 3$ primitivos de nueve cuadrados enteros estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$) con las ocho sumas m\'agicas iguales.
+
+\medskip\noindent\textbf{Enunciado completo.}
+Bajo \path{Tramo P K N t w x y} y $U \neq 0$, no existen enteros $U, V$ que satisfagan $K\bigl((2Vx)^2 + (3Vx + Uy)^2\bigr) - 2t(2Vx)(3Vx + Uy) = K N^2 w^2 (U^2 + V^2)$.
+
+\medskip\noindent\textbf{Motores estructurales demostrados en \path{Teorema3962ParMasVerificado.lean}.}
+\begin{enumerate}
+\item \path{ParMas}: Exclusi\'on incondicional de la posici\'on $(2X, 3X + Y)$ en el tramo parcial.
+\item \path{motor1_identidad_ParMas}: Identidad exacta acoplada hacia $(U w)^2(T^2 + P^2 N^2 L)$.
+\item \path{motor2_cota_T_ParMas}: Acotaci\'on $|2 x^2 + 2 P^2 - 3 t K N^2| \le 9 P^2$.
+\item \path{motor3_no_anulacion_L}: No anulaci\'on exacta $-4(t - K)(2 t - K) \neq 0$.
+\item \path{teorema_maestro_3962}: Teorema Maestro que cierra la forma $(2X, 3X + Y)$ del bloque 8.569.
+\end{enumerate}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on certifica de manera incondicional el Teorema \#3962 dentro de la cadena de 71 teoremas (\path{#3933}--\path{#3995} y \path{#4027}--\path{#4034}) que cierra toda captura unitaria en \path{Puente 3} con $a \le 2$ (en particular las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$). El cierre global de $N_3$ y del problema $9/9$ para $\omega(E) \ge 4$ permanece abierto.
+
+\section{Paso 1: Estructura base de Puente 3 y transici\'on 8.568--8.569}
+En \path{Puente 3} (\path{numero s = 3}), tres de los cuatro ejes de \path{DatosN3} son coprimos con el centro $E = p^{2a} q^{2b} r^{2c}$ y el cuarto eje $D$ absorbe al menos un factor primo. Para cada base prima $b$ ($N = p^{2m} \ge 25$, $N \equiv 1 \pmod{4}$, $z_2.\mathrm{re}^2 + z_2.\mathrm{im}^2 = N$), su cuarta potencia $z_4 = z_2^2$ satisface:
+\begin{align*}
+z_4.\mathrm{re}^2 + z_4.\mathrm{im}^2 &= N^2, \qquad z_4.\mathrm{re} \equiv 1 \pmod{2}, \qquad 4 \mid z_4.\mathrm{im}.
+\end{align*}
+Al negar la existencia de captura parcial (\path{Parcial l e D := l^2 | D y no l^(2e) | D}), cada primo $p, q, r$ es libre o divide completamente a $D$. Las $2^3 = 8$ combinaciones se agotan sin residuo: la combinaci\'on vac\'ia contradice \path{unoCapturado}, las tres unitarias se cierran por \path{capturaUnitaria} (\path{#3953}), las tres binarias por \path{desdeCentro3C} y la total por \path{cierreSubcaso3A}. En consecuencia, toda matriz en \path{Puente 3} debe exhibir \path{Residuo s} (\path{#3954}), lo que excluye inmediatamente $a = b = c = 1$ (\path{#3956}) y traslada el problema al tramo parcial $P = K N$ ($N \ge 25$) del bloque 8.569.
+
+En el bloque 8.569, el salto primario \path{salto} (\path{#3942}) aplicado con orden $n = 2$ a $z^2 = T^2 + P^2 (N^2 L)$ produce un entero no nulo $d$ tal que $d(2 T + P^2 d) = N^2 L$ y $P^2 |d| \le |N^2 L| + 2 |T|$. Como $\gcd(N, 2 T) = 1$, se obtiene $N^2 \mid d$, luego $625 \le N^2 \le |d|$. Si simult\'aneamente $|T| \le 9 P^2$ y $|L| \le 24 K^2$, resulta $|N^2 L| + 2 |T| \le (24 + 18) P^2 = 42 P^2$, contradiciendo $625 \le |d| \le 42$ (\path{saltoResidual}, \path{#3958}).
+
+\begin{center}
+\small
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Posici\'on parcial} & \textbf{Teorema} & \textbf{T\'ermino $T$} & \textbf{Factor $L$} \\
+\hline
+\path{(2X, 2Y)} & \path{ParUno} (\path{#3959}) & $4 x^2 - 2 P^2$ & $(t - K)(t + K)$ \\
+\path{(X, Y)} & \path{ParCuatro} (\path{#3960}) & $2 x^2 - P^2$ & $(2 t - K)(2 t + K)$ \\
+\path{(2Y, X+3Y)} & \path{ParMenos} (\path{#3961}) & $2 x^2 - 4 P^2 + 3 t K N^2$ & $-4(t - K)(2 t - K)$ \\
+\path{(2X, 3X+Y)} & \path{ParMas} (\path{#3962}) & $2 x^2 + 2 P^2 - 3 t K N^2$ & $-4(t - K)(2 t - K)$ \\
+\hline
+\end{tabular}
+\tablacaption{Las cuatro posiciones directas del tramo parcial unitario cerradas por \path{saltoResidual} (\#3958).}
+\end{center}
+
+\medskip\noindent\textbf{Lemas auxiliares de soporte verificados en $\mathbb{Z}$.}
+La cadena autocontenida de los bloques 8.568 y 8.569 reposa en cuatro hechos elementales demostrados sin axiomas adicionales:
+\begin{enumerate}
+\item \textbf{Paridad gaussiana (\path{baseNI}):} de $z_2.\mathrm{re}^2 + z_2.\mathrm{im}^2 = N \equiv 1 \pmod{4}$ se deduce que una componente es par y la otra impar, luego $2 \mid z_2.\mathrm{re} z_2.\mathrm{im}$, $4 \mid z_4.\mathrm{im} = 2 z_2.\mathrm{re} z_2.\mathrm{im}$ y $z_4.\mathrm{re} = z_2.\mathrm{re}^2 - z_2.\mathrm{im}^2 \equiv 1 \pmod{2}$.
+\item \textbf{Producto compuesto (\path{producto}):} para dos bases $q, r$ con $q.N, r.N \ge 25$ y $\equiv 1 \pmod{4}$, las coordenadas $R, I, U, V$ heredan $M = q.N \cdot r.N \ge 25$, $M \equiv 1 \pmod{4}$, $R^2 + I^2 = U^2 + V^2 = M^2$, $4 \mid I, V$ y $R, U$ impares.
+\item \textbf{Concentraci\'on de potencias (\path{salto} y \path{saltoResidual}):} de $d(2T + P^2 d) = N^2 L$ y $\gcd(N^2, 2T) = 1$ se deduce $N^2 \mid d$, y como $d \neq 0$ resulta $N^2 \le |d|$.
+\item \textbf{Extracci\'on exacta de ra\'iz (\path{extrae}):} si $b^2 = a^2 c$ con $a \neq 0$, entonces $|a| \mid |b|$ y existe $z \in \mathbb{Z}$ con $z^2 = c$, transfiriendo la ecuaci\'on cuadr\'atica de cada posici\'on parcial a \path{saltoResidual} (\path{#3958}).
+\end{enumerate}
+
+\section{Paso 2: Identidades algebraicas exactas y cierre del Teorema \#3962}
+Especializando la arquitectura anterior al Teorema \#3962 (\path{ParMas}), se establecen las identidades exactas verificadas simb\'olicamente en SymPy y formalmente en Lean~4:
+\begin{align*}
+T &= 2 x^2 + 2 P^2 - 3 t K N^2, \qquad L = -4(t - K)(2 t - K), \\ z^2 &= (U w)^2 \bigl(T^2 + P^2 N^2 L\bigr).
+\end{align*}
+Aplicando la cadena de reducci\'on certificada se alcanza de forma incondicional la conclusi\'on final:
+\begin{align*}
+|T| \le 9 P^2 \;\wedge\; |L| \le 24 K^2 \;\wedge\; L \neq 0 \implies \mathrm{False} \quad (\text{por } \#3958).
+\end{align*}
+
+\medskip\noindent\textbf{Control expl\'icito de signos, coprimalidad y cotas.}
+En cada paso se comprueba con aritm\'etica exacta en $\mathbb{Z}$:
+\begin{enumerate}
+\item \textbf{No anulaci\'on de $w$ y $L$:} de $|t| < K$ y $t^2 + w^2 = K^2$ se obtiene $w^2 = K^2 - t^2 > 0$, luego $w \neq 0$; adem\'as $K \equiv 1 \pmod{2}$ impide $t \pm K = 0$ y $2 t \pm K = 0$.
+\item \textbf{Coprimalidad $\gcd(P, T) = 1$:} cada $T$ es de la forma $2^\varepsilon x^2 + P c$ ($\varepsilon \in \{1, 2\}$), y como $\gcd(P, 2) = 1$ y $\gcd(P, x) = 1$, el lema \path{ajuste} conserva exactamente $\gcd(P, T) = 1$.
+\item \textbf{Acotaciones uniformes:} de $x^2 \le P^2$ y $|t K N^2| \le P^2$ se deduce $|T| \le 9 P^2$ en las cuatro posiciones; y de $|t| < K$ se deduce $|L| \le 24 K^2$, garantizando el margen $42 < 625 \le N^2$.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{tabular}{|r|r|r|r|r|}
+\hline
+Primo $p$ & $N = p^2$ & $N^2 = p^4$ & Cota superior $|d| \le 42$ & Margen $N^2 - 42$ \\
+\hline
+$5$ & $25$ & $625$ & $42$ & $+583$ \\
+$13$ & $169$ & $28\,561$ & $42$ & $+28\,519$ \\
+$17$ & $289$ & $83\,521$ & $42$ & $+83\,479$ \\
+$29$ & $841$ & $707\,281$ & $42$ & $+707\,239$ \\
+\hline
+\end{tabular}
+\tablacaption{Brecha exacta $N^2 - 42 > 0$ del salto residual \path{saltoResidual} (\#3958) para los cuatro primeros primos $p \equiv 1 \pmod{4}$.}
+\end{center}
+
+\section{Paso 3: Derivaci\'on de los motores estructurales y testigos}
+Cada motor formalizado en \path{Teorema3962ParMasVerificado.lean} certifica un eslab\'on independiente del Teorema \#3962:
+\begin{enumerate}
+\item \textbf{Identidad exacta:} verificada en $\mathbb{Z}$ mediante \path{ring} o \path{linear_combination} sin fracciones ni aproximaciones.
+\item \textbf{Cotas y umbrales:} verificados uniformemente para todo primo $p \equiv 1 \pmod{4}$ y toda descomposici\'on $P = K N$ con $N \ge 25$.
+\item \textbf{Testigo y enlace estructural:} Con $T = 2 x^2 + P(2 P - 3 t N)$ se mantiene $\gcd(P, T) = 1$ y $|T| \le 9 P^2$; el mismo factor residual no nulo $L = -4(t - K)(2 t - K)$ cierra la cuarta y \'ultima posici\'on directa del bloque 8.569 mediante \path{saltoResidual} (\#3958).
+\end{enumerate}
+
+\medskip\noindent\textbf{Desglose exhaustivo de los $2^3 = 8$ soportes sin captura parcial en \path{Matriz8568.lean}.}
+Para confirmar que ning\'un soporte puro sobrevive en \path{Puente 3}, cada combinaci\'on booleana $(\mathrm{Libre}\;|\;\mathrm{Completa})$ de los tres primos $(p, q, r)$ sobre el eje capturado $D$ se asigna a su teorema de cierre exacto:
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|l|l|}
+\hline
+\textbf{Primo $p$} & \textbf{Primo $q$} & \textbf{Primo $r$} & \textbf{Subcaso} & \textbf{Teorema de cierre en MILO} \\
+\hline
+Libre & Libre & Libre & Vac\'io & \path{unoCapturado} (contradice \path{numero s = 3}) \\
+Completa & Libre & Libre & Unitario 3B ($p$) & \path{capturaUnitaria} (\path{#3953}) \\
+Libre & Completa & Libre & Unitario 3B ($q$) & \path{capturaUnitaria} (\path{#3953}) \\
+Libre & Libre & Completa & Unitario 3B ($r$) & \path{capturaUnitaria} (\path{#3953}) \\
+Completa & Completa & Libre & Binario 3C ($p, q$) & \path{desdeCentro3C} (Bloque 8.565) \\
+Libre & Completa & Completa & Binario 3C ($q, r$) & \path{desdeCentro3C} (Bloque 8.565) \\
+Completa & Libre & Completa & Binario 3C ($r, p$) & \path{desdeCentro3C} (Bloque 8.565) \\
+Completa & Completa & Completa & Total 3A ($p, q, r$) & \path{cierreSubcaso3A} (Bloque 8.504) \\
+\hline
+\end{tabular}
+\tablacaption{Agotamiento exhaustivo de las $2^3 = 8$ combinaciones sin captura parcial en Puente 3.}
+\end{center}
+
+\section{Paso 4: Verificaci\'on aritm\'etica exacta en SymPy}
+La siguiente tabla recoge las comprobaciones exactas en SymPy (\path{SYMPY_ALL_OK}) sobre ocho casos representativos del bloque 8.569:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|r|r|r|r|l|l|}
+\hline
+$K$ & $N$ & $t$ & $L = -4(t-K)(2t-K)$ & Cota $|L| \le 24 K^2$ & Estado \\
+\hline
+$5$ & $25$ & $3$ & $8$ & $|L| \le 600$ & Excluido \\
+$5$ & $169$ & $3$ & $8$ & $|L| \le 600$ & Excluido \\
+$13$ & $25$ & $5$ & $-96$ & $|L| \le 4056$ & Excluido \\
+$13$ & $169$ & $5$ & $-96$ & $|L| \le 4056$ & Excluido \\
+$17$ & $25$ & $15$ & $104$ & $|L| \le 6936$ & Excluido \\
+$25$ & $25$ & $7$ & $-792$ & $|L| \le 15000$ & Excluido \\
+$29$ & $25$ & $21$ & $416$ & $|L| \le 20184$ & Excluido \\
+$37$ & $25$ & $35$ & $264$ & $|L| \le 32856$ & Excluido \\
+\hline
+\end{tabular}
+\tablacaption{Evaluaci\'on aritm\'etica exacta en SymPy del Teorema \#3962 sobre ocho casos representativos.}
+\end{center}
+
+\section{Paso 5: Inserci\'on en la cadena de 71 teoremas para CFF y EFF}
+El cierre completo de las cuatro configuraciones \path{CFF} y \path{EFF} para todo $e = p^2 q^b r^c$ ($b, c \ge 1$) requiere la cadena \'integra de 71 teoremas certificados en \path{Puente 3} unitario:
+\begin{center}
+\small
+\begin{tabular}{|l|l|r|p{8.2cm}|}
+\hline
+\textbf{Bloque} & \textbf{Rango de IDs} & \textbf{Teor.} & \textbf{Funci\'on en el cierre de $a \le 2$ (CFF y EFF)} \\
+\hline
+8.567 & \path{#3933}--\path{#3941} & 9 & Rigidez alineada, divisibilidad ortogonal y reparto inverso \\
+8.568 & \path{#3942}--\path{#3957} & 16 & Motor de salto primario, cierre inverso y necesidad de captura parcial \\
+8.569 & \path{#3958}--\path{#3979} & 22 & Salto residual $N^2 \mid d$, fase conjugada y cota $3e \le 2a$ \\
+8.570 & \path{#3980}--\path{#3989} & 10 & Salto medio, exclusi\'on del borde $K = N$ y cota $2e < a$ (\path{#3989}) \\
+8.571 & \path{#3990}--\path{#3995} & 6 & Identidades de trazas y cota $5e \le 2a$ (\path{#3995}) \\
+8.577 & \path{#4027}--\path{#4034} & 8 & Ventana bilateral y exclusi\'on exterior $a \le 2$ (\path{#4034}) \\
+\hline
+\end{tabular}
+\tablacaption{Ubicaci\'on del Teorema \#3962 en la cadena certificada de 71 teoremas de Puente 3 unitario.}
+\end{center}
+
+En particular, las cuatro configuraciones abiertas \path{CFF} y \path{EFF} para $e = p^2 q^b r^c$ ($b, c \ge 1$) satisfacen exactamente \path{numero s = 3} con captura estrictamente parcial de $p$ ($e = 1$) y libertad total en $q$ y $r$:
+\begin{center}
+\small
+\begin{tabular}{|l|l|c|l|}
+\hline
+\textbf{Configuraci\'on} & \textbf{Categor\'ia} & \textbf{Ejes coprimos} & \textbf{Captura en el cuarto eje} \\
+\hline
+\path{I0:0000/0011/0101} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I0:0000/0101/0110} & \path{CFF} & $3$ (\path{Puente 3}) & Esquina $l = 0$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0011/0101} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\path{I2:0000/0101/0110} & \path{EFF} & $3$ (\path{Puente 3}) & Borde $l = 2$: $p$-parcial ($e = 1$), \path{Libre q, r} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia directa de las cuatro configuraciones \path{CFF} y \path{EFF} con \path{Puente 3} unitario.}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+Todos los pasos anteriores est\'an formalizados sin omisiones en los dos archivos Lean~4 del paquete:
+\begin{itemize}
+\item Extracto puro: \path{Teorema3962ParMas.lean}.
+\item Objetivo verificado: \path{Teorema3962ParMasVerificado.lean}.
+\end{itemize}
+Ambos archivos fueron compilados en serie en Lean~4.36.0 + Mathlib~v4.36.0 (\path{LEAN_NUM_THREADS=1}, \path{lean -j 1}), obteniendo \path{EXIT_CODE = 0}, cero \path{sorry}, cero \path{sorryAx} y cero \path{native_decide}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.4cm}|p{6.0cm}|p{4.0cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{ParMas} & Exclusi\'on incondicional de la posici\'on $(2X, 3X + Y)$ en el tramo parcial. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor1_identidad_ParMas} & Identidad exacta acoplada hacia $(U w)^2(T^2 + P^2 N^2 L)$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor2_cota_T_ParMas} & Acotaci\'on $|2 x^2 + 2 P^2 - 3 t K N^2| \le 9 P^2$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{motor3_no_anulacion_L} & No anulaci\'on exacta $-4(t - K)(2 t - K) \neq 0$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{teorema_maestro_3962} & Teorema Maestro que cierra la forma $(2X, 3X + Y)$ del bloque 8.569. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Auditor\'ia formal y axiomas certificados de \path{Teorema3962ParMasVerificado.lean}.}
+\end{center}
+
+\medskip\noindent\textbf{Interpretaci\'on de la auditor\'ia de axiomas y reproducibilidad.}
+La directiva \path{#print axioms} confirma que todas las declaraciones dependen exclusivamente de los axiomas fundacionales est\'andar de Lean~4 (\path{propext}, \path{Classical.choice} y \path{Quot.sound}), sin axiomas adicionales, sin \path{sorryAx} y sin \path{native_decide}. Para reproducir la verificaci\'on basta compilar \path{Teorema3962ParMas.lean} y \path{Teorema3962ParMasVerificado.lean} bajo \path{leanprover/lean4:v4.36.0}.
+
+\medskip\noindent\textbf{Cierre de alcance.}
+El Teorema \#3962 queda certificado incondicionalmente en Lean~4.36.0 + Mathlib y SymPy. El cierre global de $N_3$ y el problema $9/9$ para $\omega(E) \ge 4$ permanecen abiertos.
+\end{document}
